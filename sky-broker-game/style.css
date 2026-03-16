@@ -1,0 +1,686 @@
+/* ============================================
+   天幕经纪人：夜空奇迹 - 样式表
+   ============================================ */
+
+/* 基础重置和变量定义 */
+:root {
+    --primary-color: #4a90d9;
+    --primary-dark: #357abd;
+    --success-color: #4caf50;
+    --warning-color: #ff9800;
+    --danger-color: #f44336;
+    --info-color: #2196f3;
+    --bg-dark: #1a1a2e;
+    --bg-panel: #16213e;
+    --bg-card: #0f3460;
+    --text-primary: #eaeaea;
+    --text-secondary: #a0a0a0;
+    --border-color: #2d3748;
+    --shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+    --radius: 8px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Microsoft YaHei', 'PingFang SC', sans-serif;
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+    color: var(--text-primary);
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* 游戏容器 */
+#game-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ============================================
+   顶部状态栏
+   ============================================ */
+#status-bar {
+    background: var(--bg-panel);
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    gap: 15px;
+    border-bottom: 2px solid var(--border-color);
+    box-shadow: var(--shadow);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.status-item {
+    text-align: center;
+    padding: 8px 15px;
+    background: var(--bg-card);
+    border-radius: var(--radius);
+    min-width: 120px;
+}
+
+.status-item .label {
+    display: block;
+    font-size: 12px;
+    color: var(--text-secondary);
+    margin-bottom: 5px;
+}
+
+.status-item .value {
+    display: block;
+    font-size: 18px;
+    font-weight: bold;
+    color: var(--primary-color);
+}
+
+#money-display {
+    color: var(--success-color);
+}
+
+#reputation-display {
+    color: var(--warning-color);
+}
+
+/* ============================================
+   主体区域
+   ============================================ */
+#main-content {
+    flex: 1;
+    padding: 20px;
+    overflow-y: auto;
+}
+
+.panel {
+    display: none;
+    background: var(--bg-panel);
+    border-radius: var(--radius);
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: var(--shadow);
+    animation: fadeIn 0.3s ease;
+}
+
+.panel.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.panel h2 {
+    color: var(--primary-color);
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--border-color);
+}
+
+.panel h3 {
+    color: var(--text-primary);
+    margin: 15px 0 10px;
+    font-size: 16px;
+}
+
+/* ============================================
+   游戏日志
+   ============================================ */
+#log-content {
+    max-height: 400px;
+    overflow-y: auto;
+    background: var(--bg-card);
+    padding: 15px;
+    border-radius: var(--radius);
+}
+
+.log-entry {
+    padding: 8px 12px;
+    margin-bottom: 8px;
+    border-left: 3px solid var(--primary-color);
+    background: rgba(74, 144, 217, 0.1);
+    border-radius: 0 4px 4px 0;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.log-entry.welcome {
+    border-left-color: var(--success-color);
+    background: rgba(76, 175, 80, 0.1);
+    font-weight: bold;
+}
+
+.log-entry.error {
+    border-left-color: var(--danger-color);
+    background: rgba(244, 67, 54, 0.1);
+}
+
+.log-entry.success {
+    border-left-color: var(--success-color);
+    background: rgba(76, 175, 80, 0.1);
+}
+
+.log-entry.warning {
+    border-left-color: var(--warning-color);
+    background: rgba(255, 152, 0, 0.1);
+}
+
+/* ============================================
+   订单卡片
+   ============================================ */
+#orders-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.order-card {
+    background: var(--bg-card);
+    border-radius: var(--radius);
+    padding: 15px;
+    border: 2px solid var(--border-color);
+    transition: all 0.3s ease;
+}
+
+.order-card:hover {
+    border-color: var(--primary-color);
+    transform: translateY(-2px);
+}
+
+.order-card .client-name {
+    font-size: 16px;
+    font-weight: bold;
+    color: var(--primary-color);
+    margin-bottom: 10px;
+}
+
+.order-card .order-type {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 12px;
+    margin-bottom: 10px;
+}
+
+.order-type.small { background: var(--success-color); }
+.order-type.medium { background: var(--warning-color); }
+.order-type.large { background: var(--danger-color); }
+.order-type.superLarge { background: #9c27b0; }
+
+.order-card .order-detail {
+    font-size: 13px;
+    color: var(--text-secondary);
+    margin: 5px 0;
+}
+
+.order-card .order-detail span {
+    color: var(--text-primary);
+    font-weight: bold;
+}
+
+.order-card .profit {
+    color: var(--success-color);
+    font-size: 16px;
+    font-weight: bold;
+    margin: 10px 0;
+}
+
+.order-card .risk {
+    font-size: 12px;
+    padding: 4px 8px;
+    border-radius: 4px;
+    display: inline-block;
+    margin-bottom: 10px;
+}
+
+.risk.low { background: rgba(76, 175, 80, 0.2); color: var(--success-color); }
+.risk.medium { background: rgba(255, 152, 0, 0.2); color: var(--warning-color); }
+.risk.high { background: rgba(244, 67, 54, 0.2); color: var(--danger-color); }
+.risk.extreme { background: rgba(156, 39, 176, 0.2); color: #9c27b0; }
+
+.order-card .order-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+/* ============================================
+   按钮样式
+   ============================================ */
+.btn {
+    padding: 10px 20px;
+    border: none;
+    border-radius: var(--radius);
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: bold;
+    transition: all 0.3s ease;
+    text-align: center;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+}
+
+.btn:active {
+    transform: translateY(0);
+}
+
+.btn-primary {
+    background: var(--primary-color);
+    color: white;
+}
+
+.btn-primary:hover {
+    background: var(--primary-dark);
+}
+
+.btn-secondary {
+    background: var(--bg-card);
+    color: var(--text-primary);
+    border: 1px solid var(--border-color);
+}
+
+.btn-secondary:hover {
+    background: var(--border-color);
+}
+
+.btn-danger {
+    background: var(--danger-color);
+    color: white;
+}
+
+.btn-danger:hover {
+    background: #d32f2f;
+}
+
+.btn-season {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+    background: var(--bg-card);
+    border: 2px solid var(--border-color);
+    min-width: 150px;
+}
+
+.btn-season:hover {
+    border-color: var(--primary-color);
+}
+
+.btn-season .season-name {
+    font-size: 18px;
+    margin-bottom: 5px;
+}
+
+.btn-season .season-price {
+    font-size: 12px;
+    color: var(--text-secondary);
+}
+
+/* ============================================
+   表单样式
+   ============================================ */
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+    color: var(--text-secondary);
+    font-size: 14px;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 10px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    color: var(--text-primary);
+    font-size: 14px;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    outline: none;
+    border-color: var(--primary-color);
+}
+
+.form-group .hint {
+    font-size: 12px;
+    color: var(--text-secondary);
+    margin-left: 10px;
+}
+
+.form-group .warning {
+    color: var(--warning-color);
+    font-size: 13px;
+    margin-top: 5px;
+}
+
+/* ============================================
+   进度条
+   ============================================ */
+.progress-bar {
+    width: 100%;
+    height: 20px;
+    background: var(--bg-card);
+    border-radius: 10px;
+    overflow: hidden;
+    margin: 15px 0;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary-color), var(--success-color));
+    width: 0%;
+    transition: width 0.3s ease;
+}
+
+/* ============================================
+   公司管理
+   ============================================ */
+.mgmt-section {
+    background: var(--bg-card);
+    padding: 15px;
+    border-radius: var(--radius);
+    margin-bottom: 15px;
+}
+
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 10px;
+}
+
+.info-item {
+    padding: 10px;
+    background: var(--bg-panel);
+    border-radius: var(--radius);
+}
+
+.info-item .label {
+    color: var(--text-secondary);
+    font-size: 13px;
+}
+
+.expand-form {
+    display: flex;
+    gap: 10px;
+    margin: 10px 0;
+}
+
+.expand-form input {
+    flex: 1;
+    padding: 10px;
+    background: var(--bg-panel);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    color: var(--text-primary);
+}
+
+/* ============================================
+   设备商店
+   ============================================ */
+.shop-item {
+    background: var(--bg-card);
+    padding: 20px;
+    border-radius: var(--radius);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    align-items: center;
+}
+
+.item-info {
+    flex: 1;
+    min-width: 250px;
+}
+
+.item-info h3 {
+    margin-bottom: 10px;
+}
+
+.item-effect {
+    color: var(--success-color);
+    font-size: 13px;
+}
+
+.item-buy {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.item-buy input {
+    width: 80px;
+    padding: 8px;
+    background: var(--bg-panel);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    color: var(--text-primary);
+    text-align: center;
+}
+
+/* ============================================
+   时段切换
+   ============================================ */
+.season-info, .price-info {
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+
+.season-info span, .price-info span {
+    color: var(--primary-color);
+    font-weight: bold;
+}
+
+.season-buttons {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin: 20px 0;
+}
+
+/* ============================================
+   底部菜单
+   ============================================ */
+#bottom-menu {
+    background: var(--bg-panel);
+    padding: 10px;
+    display: flex;
+    justify-content: space-around;
+    border-top: 2px solid var(--border-color);
+    position: sticky;
+    bottom: 0;
+}
+
+.menu-btn {
+    background: none;
+    border: none;
+    color: var(--text-secondary);
+    cursor: pointer;
+    padding: 8px 12px;
+    border-radius: var(--radius);
+    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+}
+
+.menu-btn:hover {
+    color: var(--text-primary);
+    background: var(--bg-card);
+}
+
+.menu-btn.active {
+    color: var(--primary-color);
+    background: rgba(74, 144, 217, 0.2);
+}
+
+.menu-btn .icon {
+    font-size: 20px;
+}
+
+.menu-btn .text {
+    font-size: 12px;
+}
+
+/* ============================================
+   Canvas 表演区域
+   ============================================ */
+#performance-canvas {
+    width: 100%;
+    height: 400px;
+    background: #000;
+    border-radius: var(--radius);
+    margin: 20px 0;
+}
+
+/* ============================================
+   提示弹窗
+   ============================================ */
+.toast {
+    position: fixed;
+    top: 80px;
+    left: 50%;
+    transform: translateX(-50%) translateY(-100px);
+    background: var(--bg-panel);
+    color: var(--text-primary);
+    padding: 15px 30px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    z-index: 1000;
+    opacity: 0;
+    transition: all 0.3s ease;
+    border-left: 4px solid var(--primary-color);
+}
+
+.toast.show {
+    transform: translateX(-50%) translateY(0);
+    opacity: 1;
+}
+
+.toast.error {
+    border-left-color: var(--danger-color);
+}
+
+.toast.success {
+    border-left-color: var(--success-color);
+}
+
+.toast.warning {
+    border-left-color: var(--warning-color);
+}
+
+/* ============================================
+   结算信息
+   ============================================ */
+#settlement-info {
+    background: var(--bg-card);
+    padding: 20px;
+    border-radius: var(--radius);
+    margin: 15px 0;
+}
+
+.settlement-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.settlement-item:last-child {
+    border-bottom: none;
+    font-weight: bold;
+    font-size: 18px;
+    color: var(--success-color);
+}
+
+/* ============================================
+   响应式设计
+   ============================================ */
+@media (max-width: 768px) {
+    #status-bar {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    
+    .status-item {
+        min-width: 100px;
+        padding: 6px 10px;
+    }
+    
+    .status-item .value {
+        font-size: 14px;
+    }
+    
+    #orders-container {
+        grid-template-columns: 1fr;
+    }
+    
+    .season-buttons {
+        flex-direction: column;
+    }
+    
+    .btn-season {
+        width: 100%;
+    }
+}
+
+/* ============================================
+   风险事件弹窗
+   ============================================ */
+#risk-event {
+    background: var(--bg-card);
+    padding: 20px;
+    border-radius: var(--radius);
+    margin: 20px 0;
+    border: 2px solid var(--warning-color);
+}
+
+#risk-event h3 {
+    color: var(--warning-color);
+    margin-bottom: 15px;
+}
+
+.risk-buttons {
+    display: flex;
+    gap: 15px;
+    margin-top: 15px;
+}
+
+/* ============================================
+   审批结果
+   ============================================ */
+#approval-result {
+    margin-top: 15px;
+    padding: 15px;
+    border-radius: var(--radius);
+}
+
+#approval-result.success {
+    background: rgba(76, 175, 80, 0.2);
+    border: 1px solid var(--success-color);
+    color: var(--success-color);
+}
+
+#approval-result.error {
+    background: rgba(244, 67, 54, 0.2);
+    border: 1px solid var(--danger-color);
+    color: var(--danger-color);
+}

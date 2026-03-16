@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>天幕经纪人：夜空奇迹</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- 游戏容器 -->
+    <div id="game-container">
+        <!-- 顶部状态栏 -->
+        <header id="status-bar">
+            <div class="status-item">
+                <span class="label">💰 当前资金</span>
+                <span id="money-display" class="value">¥500,000</span>
+            </div>
+            <div class="status-item">
+                <span class="label">🚁 可用无人机</span>
+                <span id="drones-display" class="value">1000/2000</span>
+            </div>
+            <div class="status-item">
+                <span class="label">📅 当前时段</span>
+                <span id="season-display" class="value">淡季</span>
+            </div>
+            <div class="status-item">
+                <span class="label">⭐ 口碑</span>
+                <span id="reputation-display" class="value">70</span>
+            </div>
+            <div class="status-item">
+                <span class="label">🏆 等级</span>
+                <span id="level-display" class="value">C</span>
+            </div>
+        </header>
+
+        <!-- 主体区域 -->
+        <main id="main-content">
+            <!-- 游戏日志区域 -->
+            <div id="game-log" class="panel active">
+                <h2>📜 游戏日志</h2>
+                <div id="log-content">
+                    <p class="log-entry welcome">欢迎来到天幕经纪人！你当前拥有1000架无人机，初始资金50万元，当前为淡季（单价180元/架）。</p>
+                </div>
+            </div>
+
+            <!-- 接单大厅 -->
+            <div id="order-hall" class="panel">
+                <h2>📋 接单大厅</h2>
+                <div id="orders-container">
+                    <!-- 订单卡片将动态生成在这里 -->
+                </div>
+                <button id="refresh-orders-btn" class="btn btn-secondary">🔄 刷新订单</button>
+            </div>
+
+            <!-- 准备阶段 -->
+            <div id="preparation" class="panel">
+                <h2>⚙️ 准备阶段 - 空域审批</h2>
+                <div id="prep-order-info">
+                    <!-- 订单信息将显示在这里 -->
+                </div>
+                <div id="approval-form">
+                    <h3>📋 空域审批确认表</h3>
+                    <div class="form-group">
+                        <label for="prep-drone-count">拟使用无人机数量：</label>
+                        <input type="number" id="prep-drone-count" min="1" max="2000" value="0">
+                        <span class="hint">（不得超过可用无人机数量）</span>
+                    </div>
+                    <div class="form-group">
+                        <label for="prep-season">表演时段确认：</label>
+                        <select id="prep-season">
+                            <option value="offSeason">淡季（180元/架）</option>
+                            <option value="peakSeason">旺季（280元/架）</option>
+                            <option value="holiday">节假日（单价翻倍）</option>
+                        </select>
+                        <p class="warning" id="season-warning" style="display:none;">⚠️ 切换至节假日单价翻倍，成本同步翻倍</p>
+                    </div>
+                    <button id="submit-approval-btn" class="btn btn-primary">📨 提交审批</button>
+                    <div id="approval-result"></div>
+                </div>
+                <button id="goto-simulation-btn" class="btn btn-primary" style="display:none;">🎮 进入模拟飞行</button>
+            </div>
+
+            <!-- 模拟飞行 -->
+            <div id="simulation" class="panel">
+                <h2>🎮 模拟飞行</h2>
+                <div id="simulation-progress">
+                    <p id="simulation-text">正在进行无人机编队模拟...</p>
+                    <div class="progress-bar">
+                        <div id="progress-fill" class="progress-fill"></div>
+                    </div>
+                    <p id="progress-percent">0%</p>
+                </div>
+                <div id="risk-event" style="display:none;">
+                    <h3>⚠️ 风险提示</h3>
+                    <p id="risk-description"></p>
+                    <div class="risk-buttons">
+                        <button id="solve-risk-btn" class="btn btn-primary">💰 花钱解决</button>
+                        <button id="ignore-risk-btn" class="btn btn-danger">💪 硬扛</button>
+                    </div>
+                </div>
+                <div id="simulation-result" style="display:none;">
+                    <p id="simulation-result-text"></p>
+                    <button id="start-performance-btn" class="btn btn-primary" style="display:none;">🎆 开始表演</button>
+                </div>
+                <canvas id="performance-canvas" style="display:none;"></canvas>
+                <div id="performance-result" style="display:none;">
+                    <h3>🎉 表演完成！</h3>
+                    <div id="settlement-info"></div>
+                    <button id="confirm-settlement-btn" class="btn btn-primary">✅ 确认结算</button>
+                </div>
+            </div>
+
+            <!-- 公司管理 -->
+            <div id="company-mgmt" class="panel">
+                <h2>⚙️ 公司管理</h2>
+                <div class="mgmt-section">
+                    <h3>📊 公司概况</h3>
+                    <div class="info-grid">
+                        <div class="info-item">
+                            <span class="label">无人机数量：</span>
+                            <span id="mgmt-drones">1000/2000</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="label">公司等级：</span>
+                            <span id="mgmt-level">C</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="label">当前口碑：</span>
+                            <span id="mgmt-reputation">70</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="label">风险抵抗：</span>
+                            <span id="mgmt-risk-resist">0%</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="mgmt-section">
+                    <h3>📈 扩容无人机</h3>
+                    <p>每架无人机采购成本：¥1,000</p>
+                    <div class="expand-form">
+                        <input type="number" id="expand-count" min="1" max="1000" value="100" placeholder="扩容数量">
+                        <button id="expand-drones-btn" class="btn btn-primary">确认扩容</button>
+                    </div>
+                    <p id="expand-cost">预计花费：¥100,000</p>
+                </div>
+            </div>
+
+            <!-- 设备商店 -->
+            <div id="device-shop" class="panel">
+                <h2>🛒 设备商店</h2>
+                <div class="shop-item">
+                    <div class="item-info">
+                        <h3>🔋 无人机备用电池</h3>
+                        <p>单价：¥50/个</p>
+                        <p class="item-effect">效果：降低风险失败概率10%</p>
+                    </div>
+                    <div class="item-buy">
+                        <input type="number" id="battery-count" min="1" value="10" placeholder="购买数量">
+                        <button id="buy-battery-btn" class="btn btn-primary">购买</button>
+                    </div>
+                    <p id="battery-cost">小计：¥500</p>
+                </div>
+            </div>
+
+            <!-- 切换时段 -->
+            <div id="season-switch" class="panel">
+                <h2>📅 切换时段</h2>
+                <p class="season-info">当前时段：<span id="current-season-display">淡季</span></p>
+                <p class="price-info">当前单价：<span id="current-price-display">180</span>元/架</p>
+                <div class="season-buttons">
+                    <button id="season-offseason" class="btn btn-season" data-season="offSeason">
+                        <span class="season-name">🌙 淡季</span>
+                        <span class="season-price">180元/架</span>
+                    </button>
+                    <button id="season-peak" class="btn btn-season" data-season="peakSeason">
+                        <span class="season-name">☀️ 旺季</span>
+                        <span class="season-price">280元/架</span>
+                    </button>
+                    <button id="season-holiday" class="btn btn-season" data-season="holiday">
+                        <span class="season-name">🎆 节假日</span>
+                        <span class="season-price">单价×2</span>
+                    </button>
+                </div>
+                <div id="season-switch-log"></div>
+            </div>
+        </main>
+
+        <!-- 底部菜单栏 -->
+        <nav id="bottom-menu">
+            <button class="menu-btn active" data-panel="game-log">
+                <span class="icon">🏠</span>
+                <span class="text">主页</span>
+            </button>
+            <button class="menu-btn" data-panel="order-hall">
+                <span class="icon">📋</span>
+                <span class="text">接单大厅</span>
+            </button>
+            <button class="menu-btn" data-panel="company-mgmt">
+                <span class="icon">⚙️</span>
+                <span class="text">公司管理</span>
+            </button>
+            <button class="menu-btn" data-panel="device-shop">
+                <span class="icon">🛒</span>
+                <span class="text">设备商店</span>
+            </button>
+            <button class="menu-btn" data-panel="season-switch">
+                <span class="icon">📅</span>
+                <span class="text">切换时段</span>
+            </button>
+            <button class="menu-btn" id="save-game-btn">
+                <span class="icon">💾</span>
+                <span class="text">保存游戏</span>
+            </button>
+        </nav>
+    </div>
+
+    <!-- 提示弹窗 -->
+    <div id="toast" class="toast"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
